@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<li><i class="fa-solid fa-magnifying-glass"></i> CC104-Final Requirement</li>
+<title>Data Structures and Algorithms Website</title>
+<header>
+    <h1>Data Structures And Algorithms</h1>
+</header>
+
+<nav>
+    <a href="#algorithms">Algorithms</a>
+    <a href="#pseudocode">Pseudocode</a>
+    <a href="#cpp">C++ Code</a>
+    <a href="#python">Python Code</a>
+</nav>
+
+<section id="algorithms">
+    <h2>(10) Algorithms</h2>
+    <ol type="I">
+        <li><b>Linear Search</b><br><div class="algo-box">Search each element one by one.</div></li>
+
+        <li><b>Binary Search</b><br><div class="algo-box">Divide sorted list into half repeatedly.</div></li>
+
+        <li><b>Bubble Sort</b><br><div class="algo-box">Swap adjacent elements if in wrong order.</div></li>
+
+        <li><b>Selection Sort</b><br><div class="algo-box">Select smallest and place at correct position.</div></li>
+
+        <li><b>Insertion Sort</b><br><div class="algo-box">Insert each element into correct place.</div></li>
+
+        <li><b>Merge Sort</b><br><div class="algo-box">Divide and merge sorted halves.</div></li>
+
+        <li><b>Quick Sort</b><br><div class="algo-box">Pick pivot and partition array.</div></li>
+
+        <li><b>DFS (Depth-First Search)</b><br><div class="algo-box">Explore graph by going deep first.</div></li>
+
+        <li><b>BFS (Breadth-First Search)</b><br><div class="algo-box">Traverse level by level using queue.</div></li>
+
+        <li><b>Dijkstra's Algorithm</b><br><div class="algo-box">Find shortest path in weighted graph.</div></li>
+    </ol>
+</section>
+
+    <section id="pseudocode"> 
+        <h2>(10) Pseudocode</h2>
+    <ol type="I"> 
+        <li>Linear Search<br>
+            <div class="algo-box">FOR each item in list IF item == target THEN return index END FOR</div> 
+            </li>
+
+        <li>Binary Search<br> 
+            <div class="algo-box">WHILE low <= high mid = (low + high) / 2 IF arr[mid] == target RETURN mid ELSE IF target < arr[mid] high = mid - 1 ELSE low = mid + 1 END WHILE</div> 
+            </li> 
+
+        <li>Bubble Sort<br>
+            <div class="algo-box">FOR i = 1 to n FOR j = 1 to n-i IF arr[j] > arr[j+1] swap END FOR END FOR</div>
+            </li>
+
+        <li>Selection Sort<br> <div class="algo-box">FOR i = 1 to n min = i FOR j = i+1 to n IF arr[j] < arr[min] min = j END FOR swap arr[i], arr[min] END FOR</div>
+            </li>
+
+        <li>Insertion Sort<br> <div class="algo-box">FOR i = 2 to n key = arr[i] j = i-1 WHILE j > 0 AND arr[j] > key arr[j+1] = arr[j] j-- END WHILE arr[j+1] = key END FOR</div>
+            </li>
+
+        <li>Merge Sort<br> <div class="algo-box">IF n <= 1 return mid = n / 2 LEFT = mergeSort(left half) RIGHT = mergeSort(right half) MERGE LEFT and RIGHT</div>
+            </li>
+
+        <li>Quick Sort<br> 
+            <div class="algo-box">IF n <= 1 return pivot = arr[last] partition smaller & bigger halves quickSort(left) quickSort(right)</div>
+            </li> 
+
+        <li>DFS<br>
+            <div class="algo-box">PUSH start node WHILE stack not empty VISIT top PUSH unvisited neighbors END WHILE</div> 
+            </li> 
+
+        <li>BFS<br> 
+            <div class="algo-box">ENQUEUE start node WHILE queue not empty VISIT front ENQUEUE unvisited neighbors END WHILE</div>
+            </li> 
+
+        <li>Dijkstra<br>
+            <div class="algo-box">SET all distances = infinity distance[start] = 0 WHILE unvisited exist pick smallest relax neighbors END WHILE</div> 
+            </li> 
+        </ol> 
+    </section>
+
+<section id="cpp">
+<h2>C++ Implementation</h2>
+
+<h3>Array</h3>
+<pre>
+#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int arr[5] = {10, 20, 30, 40, 50};
+    for(int i=0;i<5;i++)
+        cout << arr[i] << " ";
+}
+</pre>
+
+<h3>Stack (Infix to Postfix)</h3>
+<pre>
+#include &lt;iostream&gt;
+#include &lt;stack&gt;
+using namespace std;
+
+int prec(char c){
+    if(c=='+'||c=='-') return 1;
+    if(c=='*'||c=='/') return 2;
+    return 0;
+}
+
+string infixToPostfix(string s){
+    stack&lt;char&gt; st; string res="";
+    for(char c : s){
+        if(isalnum(c)) res += c;
+        else if(c=='(') st.push(c);
+        else if(c==')'){
+            while(st.top()!='('){ res+=st.top(); st.pop(); }
+            st.pop();
+        } else {
+            while(!st.empty() && prec(st.top())>=prec(c)){
+                res+=st.top(); st.pop();
+            }
+            st.push(c);
+        }
+    }
+    while(!st.empty()){ res+=st.top(); st.pop(); }
+    return res;
+}
+</pre>
+
+<h3>Queue</h3>
+<pre>
+#include &lt;iostream&gt;
+#include &lt;queue&gt;
+using namespace std;
+
+int main(){
+    queue&lt;int&gt; q;
+    q.push(10);
+    q.push(20);
+    q.push(30);
+    while(!q.empty()){
+        cout << q.front() << " ";
+        q.pop();
+    }
+}
+</pre>
+
+<h3>Tree Traversal</h3>
+<pre>
+#include &lt;iostream&gt;
+using namespace std;
+
+struct Node {
+    int data;
+    Node* left;
+    Node* right;
+    Node(int v){ data=v; left=right=NULL; }
+};
+
+void inorder(Node* n){
+    if(!n) return;
+    inorder(n->left);
+    cout << n->data << " ";
+    inorder(n->right);
+}
+
+void preorder(Node* n){
+    if(!n) return;
+    cout << n->data << " ";
+    preorder(n->left);
+    preorder(n->right);
+}
+
+void postorder(Node* n){
+    if(!n) return;
+    postorder(n->left);
+    postorder(n->right);
+    cout << n->data << " ";
+}
+</pre>
+</section>
+
+<section id="python">
+<h2>Python Implementation</h2>
+
+<h3>Array</h3>
+<pre>
+arr = [10, 20, 30, 40, 50]
+print(arr)
+</pre>
+
+<h3>Stack (Postfix Evaluation)</h3>
+<pre>
+def eval_postfix(expr):
+    stack = []
+    for c in expr:
+        if c.isdigit():
+            stack.append(int(c))
+        else:
+            b = stack.pop()
+            a = stack.pop()
+            if c == "+": stack.append(a+b)
+            if c == "-": stack.append(a-b)
+            if c == "*": stack.append(a*b)
+            if c == "/": stack.append(a/b)
+    return stack.pop()
+
+print(eval_postfix("23*54*+"))
+</pre>
+
+<h3>Queue</h3>
+<pre>
+from collections import deque
+
+q = deque()
+q.append(10)
+q.append(20)
+q.append(30)
+
+while q:
+    print(q.popleft())
+</pre>
+
+<h3>Tree Traversal</h3>
+<pre>
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.left = None
+        self.right = None
+
+def inorder(n):
+    if n:
+        inorder(n.left)
+        print(n.data)
+        inorder(n.right)
+</pre>
+
+</section>
+
+<script>
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting){
+            entry.target.classList.add('slide-in');
+        }
+    });
+}, { threshold: 0.2 });
+
+document.querySelectorAll('section, .algo-box, pre, h3').forEach(el => {
+    observer.observe(el);
+});
+</script>
+
+</body>
+</html>
